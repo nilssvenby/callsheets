@@ -4,7 +4,7 @@ namespace api.Services;
 
 public interface ICallsheetRepository
 {
-    Task<Callsheet?> GetAsync(Guid id, CancellationToken cancellationToken = default);
+    Task<Callsheet?> GetAsync(Guid guid, CancellationToken cancellationToken = default);
     Task SaveAsync(Callsheet callsheet, CancellationToken cancellationToken = default);
-    Task UpdateAsync(Callsheet callsheet, CancellationToken cancellationToken = default);
+    Task UpdateAsync(Guid guid, Callsheet callsheet, CancellationToken cancellationToken = default);
 }
