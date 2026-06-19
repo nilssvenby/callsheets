@@ -2,8 +2,8 @@ namespace api.Models;
 
 public class ShootingDay
 {
-    DateOnly Data { get; set; }
-    int DayNumber { get; set; }
-    TimeOnly Sunrise { get; set; }
-    TimeOnly Sunset { get; set; }
+    public DateOnly Data { get; set; }
+    public int DayNumber { get; set; }
+    public TimeOnly Sunrise { get; set; }
+    public TimeOnly Sunset { get; set; }
 }
