@@ -1,7 +1,7 @@
 namespace api.Dtos;
 
 public sealed record CastCallDto(
-    int CastNumber,
+    string CastId,
     string SWF,
     string CharacterName,
     string ActorName,

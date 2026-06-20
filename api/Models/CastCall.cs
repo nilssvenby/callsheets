@@ -2,7 +2,7 @@ namespace api.Models;
 
 public class CastCall
 {
-    public int CastNumber { get; set; }
+    public string CastId { get; set; }
     public string SWF { get; set; }
     public string CharacterName { get; set; }
     public string ActorName { get; set; }

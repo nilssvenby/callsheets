@@ -41,13 +41,14 @@ public static class DtoMappingExtensions
             Synopsis: scene.Synopsis,
             IntExt: scene.IntExt,
             DayNight: scene.DayNight,
+            CastIds: scene.CastIds,
             EstimatedTime: scene.EstimatedTime,
             ScriptPages: scene.ScriptPages
         );
 
     public static CastCallDto ToDto(this CastCall castCall) =>
         new(
-            CastNumber: castCall.CastNumber,
+            CastId: castCall.CastId,
             SWF: castCall.SWF,
             CharacterName: castCall.CharacterName,
             ActorName: castCall.ActorName,

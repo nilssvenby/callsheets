@@ -6,6 +6,7 @@ public sealed record SceneDto(
     string Synopsis,
     string IntExt,
     string DayNight,
+    List<string> CastIds,
     TimeSpan EstimatedTime,
     int ScriptPages
 );
