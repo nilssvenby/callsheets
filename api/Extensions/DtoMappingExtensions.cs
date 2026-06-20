@@ -14,8 +14,19 @@ public static class DtoMappingExtensions
         new(
             Date: shootingDay.Date,
             DayNumber: shootingDay.DayNumber,
+            TotalDays: shootingDay.TotalDays,
+            WorkDayStart: shootingDay.WorkDayStart,
+            WorkDayEnd: shootingDay.WorkDayEnd,
+            WorkDayDuration: shootingDay.WorkDayDuration,
             Sunrise: shootingDay.Sunrise,
             Sunset: shootingDay.Sunset
+        );
+
+    public static ContactDto ToDto(this Contact contact) =>
+        new(
+            Role: contact.Role,
+            Name: contact.Name,
+            Phone: contact.Phone
         );
 
     public static LocationDto ToDto(this Location location) =>
@@ -66,7 +77,8 @@ public static class DtoMappingExtensions
             Location: callsheet.Location.ToDto(),
             Weather: callsheet.Weather.ToDto(),
             Scenes: callsheet.Scenes.Select(scene => scene.ToDto()).ToList(),
-            CastCalls: callsheet.CastCalls.Select(castCall => castCall.ToDto()).ToList()
+            CastCalls: callsheet.CastCalls.Select(castCall => castCall.ToDto()).ToList(),
+            Contacts: callsheet.Contacts.Select(contact => contact.ToDto()).ToList()
         );
 
     public static CallsheetResponseDto ToResponseDto(this Callsheet callsheet, Guid guid)
