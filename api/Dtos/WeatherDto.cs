@@ -5,4 +5,4 @@ public sealed record WeatherDto(
     double Temperature,
     double Wind,
     double Precipitation
-    );
+);

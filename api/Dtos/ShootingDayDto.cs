@@ -5,4 +5,4 @@ public sealed record ShootingDayDto(
     int DayNumber,
     TimeOnly Sunrise,
     TimeOnly Sunset
-    );
+);

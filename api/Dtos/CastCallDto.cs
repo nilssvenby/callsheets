@@ -10,4 +10,4 @@ public sealed record CastCallDto(
     TimeOnly HairMakeup,
     TimeOnly Wardrobe,
     TimeOnly OnSet
-    );
+);

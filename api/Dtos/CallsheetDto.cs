@@ -7,4 +7,4 @@ public sealed record CallsheetDto(
     WeatherDto Weather,
     List<SceneDto> Scenes,
     List<CastCallDto> CastCalls
-    );
+);

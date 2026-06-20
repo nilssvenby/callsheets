@@ -8,4 +8,4 @@ public sealed record SceneDto(
     string DayNight,
     TimeSpan EstimatedTime,
     int ScriptPages
-    );
+);
