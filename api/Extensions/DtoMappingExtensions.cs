@@ -5,17 +5,68 @@ namespace api.Extensions;
 
 public static class DtoMappingExtensions
 {
-    public static CallsheetDto ToDto(this Callsheet callsheet)
-    {
-        return new CallsheetDto(
-            ProductionInfo: callsheet.ProductionInfo,
-            ShootingDay: callsheet.ShootingDay,
-            Location: callsheet.Location,
-            Weather: callsheet.Weather,
-            Scenes: callsheet.Scenes,
-            CastCalls: callsheet.CastCalls
+    public static ProductionInfoDto ToDto(this ProductionInfo productionInfo) =>
+        new(
+            Title: productionInfo.Title
         );
-    }
+
+    public static ShootingDayDto ToDto(this ShootingDay shootingDay) =>
+        new(
+            Date: shootingDay.Date,
+            DayNumber: shootingDay.DayNumber,
+            Sunrise: shootingDay.Sunrise,
+            Sunset: shootingDay.Sunset
+        );
+
+    public static LocationDto ToDto(this Location location) =>
+        new(
+            Name: location.Name,
+            Address: location.Address,
+            Latitude: location.Latitude,
+            Longitude: location.Longitude
+        );
+
+    public static WeatherDto ToDto(this Weather weather) =>
+        new(
+            Conditions: weather.Conditions,
+            Temperature: weather.Temperature,
+            Wind: weather.Wind,
+            Precipitation: weather.Precipitation
+        );
+
+    public static SceneDto ToDto(this Scene scene) =>
+        new(
+            SceneNumber: scene.SceneNumber,
+            Set: scene.Set,
+            Synopsis: scene.Synopsis,
+            IntExt: scene.IntExt,
+            DayNight: scene.DayNight,
+            EstimatedTime: scene.EstimatedTime,
+            ScriptPages: scene.ScriptPages
+        );
+
+    public static CastCallDto ToDto(this CastCall castCall) =>
+        new(
+            CastNumber: castCall.CastNumber,
+            SWF: castCall.SWF,
+            CharacterName: castCall.CharacterName,
+            ActorName: castCall.ActorName,
+            Scenes: castCall.Scenes.Select(scene => scene.ToDto()).ToList(),
+            Pickup: castCall.Pickup,
+            HairMakeup: castCall.HairMakeup,
+            Wardrobe: castCall.Wardrobe,
+            OnSet: castCall.OnSet
+        );
+
+    public static CallsheetDto ToDto(this Callsheet callsheet) =>
+        new(
+            ProductionInfo: callsheet.ProductionInfo.ToDto(),
+            ShootingDay: callsheet.ShootingDay.ToDto(),
+            Location: callsheet.Location.ToDto(),
+            Weather: callsheet.Weather.ToDto(),
+            Scenes: callsheet.Scenes.Select(scene => scene.ToDto()).ToList(),
+            CastCalls: callsheet.CastCalls.Select(castCall => castCall.ToDto()).ToList()
+        );
 
     public static CallsheetResponseDto ToResponseDto(this Callsheet callsheet, Guid guid)
     {
