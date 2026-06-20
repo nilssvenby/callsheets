@@ -6,6 +6,6 @@ public class Callsheet
     public ShootingDay ShootingDay { get; set; }
     public Location Location { get; set; }
     public Weather Weather { get; set; }
-    public List<Scene> Scenes { get; set; }
-    public List<CastCall> CastCalls { get; set; }
+    public List<Scene> Scenes { get; set; } = [];
+    public List<CastCall> CastCalls { get; set; } = [];
 }
