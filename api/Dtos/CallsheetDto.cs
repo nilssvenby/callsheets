@@ -6,5 +6,6 @@ public sealed record CallsheetDto(
     LocationDto Location,
     WeatherDto Weather,
     List<SceneDto> Scenes,
-    List<CastCallDto> CastCalls
+    List<CastCallDto> CastCalls,
+    List<ContactDto> Contacts
 );
