@@ -17,4 +17,16 @@ public class CallsheetRecord
     [Required]
     [Column(TypeName = "jsonb")]
     public string CallsheetJson { get; set; } = "{}";
+
+    [Required]
+    public DateTimeOffset CreatedAtUtc { get; set; }
+
+    [Required]
+    public DateTimeOffset UpdatedAtUtc { get; set; }
+
+    [Required]
+    public int Version { get; set; }
+
+    [Required]
+    public int SchemaVersion { get; set; } = 1;
 }

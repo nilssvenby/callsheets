@@ -81,11 +81,18 @@ public static class DtoMappingExtensions
             Contacts: callsheet.Contacts.Select(contact => contact.ToDto()).ToList()
         );
 
-    public static CallsheetResponseDto ToResponseDto(this Callsheet callsheet, Guid guid)
-    {
-        return new CallsheetResponseDto(
-            Guid: guid,
-            Callsheet: callsheet.ToDto()
+    public static CallsheetMetadataDto ToDto(this CallsheetMetadata callsheetMetadata) =>
+        new(
+            Guid: callsheetMetadata.Guid,
+            CreatedAtUtc: callsheetMetadata.CreatedAtUtc,
+            UpdatedAtUtc: callsheetMetadata.UpdatedAtUtc,
+            Version: callsheetMetadata.Version,
+            SchemaVersion: callsheetMetadata.SchemaVersion
         );
-    }
+
+    public static CallsheetResponseDto ToResponseDto(this CallsheetWithMetadata callsheetWithMetadata) =>
+        new(
+            Callsheet: callsheetWithMetadata.Callsheet.ToDto(),
+            Metadata: callsheetWithMetadata.Metadata.ToDto()
+        );
 }
