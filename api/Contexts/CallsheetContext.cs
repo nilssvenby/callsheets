@@ -9,4 +9,10 @@ public class CallsheetContext : DbContext
 
     public DbSet<CallsheetRecord> Callsheets { get; set; }
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.HasDefaultSchema("callsheets");
+    }
 }
