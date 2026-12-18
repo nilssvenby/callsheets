@@ -7,8 +7,16 @@ using api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var applicationConnectionString =
+    builder.Configuration.GetConnectionString("Application")
+    ?? throw new InvalidOperationException(
+        "Application connection string not configured.");
+
 builder.Services.AddDbContext<CallsheetContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("CallsheetDb")));
+    options.UseNpgsql(applicationConnectionString, npgsql =>
+        npgsql.MigrationsHistoryTable(
+            "__EFMigrationsHistory",
+            "callsheets")));
 
 builder.Services.AddScoped<ICallsheetRepository, CallsheetRepository>();
 builder.Services.AddScoped<ICallsheetService, CallsheetService>();
