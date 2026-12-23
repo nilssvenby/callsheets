@@ -480,3 +480,25 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Web frontend (scoped to web/, including nested directories)
+# *.log, *.suo and .DS_Store are already ignored globally above.
+/web/**/logs
+/web/**/npm-debug.log*
+/web/**/yarn-debug.log*
+/web/**/yarn-error.log*
+/web/**/pnpm-debug.log*
+/web/**/lerna-debug.log*
+/web/**/node_modules
+/web/**/dist
+/web/**/dist-ssr
+/web/**/*.local
+
+# Web editor directories and files
+/web/.vscode/*
+!/web/.vscode/extensions.json
+/web/**/.idea
+/web/**/*.ntvs*
+/web/**/*.njsproj
+/web/**/*.sln
+/web/**/*.sw?
