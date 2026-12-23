@@ -1,18 +1,26 @@
-import { Container, Stack, Text, TextInput, Title } from '@mantine/core'
+import { AppShell, Flex } from '@mantine/core'
+import AppToolbar from './components/AppToolbar'
+import DocumentPreview from './components/DocumentPreview'
+import FormPanel from './components/FormPanel'
 
 function App() {
   return (
-    <Container component="main" size="sm" py="xl">
-      <Stack gap="lg">
-        <Title order={1}>Callsheets</Title>
-        <Text c="dimmed">Start planning your next production.</Text>
-        <TextInput
-          label="Production name"
-          description="Demo input — changes are not saved yet."
-          placeholder="e.g. Summer commercial"
-        />
-      </Stack>
-    </Container>
+    <AppShell header={{ height: 60 }} padding="md">
+      <AppShell.Header>
+        <AppToolbar />
+      </AppShell.Header>
+
+      <AppShell.Main>
+        <Flex
+          direction={{ base: 'column', sm: 'row' }}
+          gap="md"
+          mih="calc(100dvh - var(--app-shell-header-height) - 2 * var(--mantine-spacing-md))"
+        >
+          <FormPanel />
+          <DocumentPreview />
+        </Flex>
+      </AppShell.Main>
+    </AppShell>
   )
 }
 
