@@ -8,7 +8,7 @@ function DocumentPreview() {
       <Stack gap="xs">
         <Title id="preview-heading" order={2} size="h4">Document preview</Title>
         <PDFViewer aria-label="Callsheet PDF preview" width="100%" height={700}>
-          <CallsheetDocument />
+          <CallsheetDocument productionInfo={{ title: 'Sample production' }} />
         </PDFViewer>
       </Stack>
     </Paper>
