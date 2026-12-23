@@ -10,9 +10,16 @@ public static class CallsheetEndpoints
     {
         var group = app.MapGroup("/callsheets");
 
-        group.MapGet("/{guid}", GetCallsheet);
-        group.MapPost("", CreateCallsheet);
-        group.MapPut("/{guid}", UpdateCallsheet);
+        group.MapGet("/{guid}", GetCallsheet)
+            .Produces<CallsheetResponseDto>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status404NotFound);
+
+        group.MapPost("", CreateCallsheet)
+            .Produces<CallsheetResponseDto>(StatusCodes.Status201Created);
+
+        group.MapPut("/{guid}", UpdateCallsheet)
+            .Produces<CallsheetResponseDto>(StatusCodes.Status200OK)
+            .Produces(StatusCodes.Status404NotFound);
 
         return group;
     }
