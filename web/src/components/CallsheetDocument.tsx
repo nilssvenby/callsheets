@@ -1,8 +1,8 @@
 import { Document, Page, StyleSheet, Text } from '@react-pdf/renderer'
-import type { ProductionInfoDto } from '../api/generated/types'
+import type { CallsheetDraft } from '../types/callsheet'
 
 interface CallsheetDocumentProps {
-  productionInfo: ProductionInfoDto
+  callsheetDraft: CallsheetDraft
 }
 
 const styles = StyleSheet.create({
@@ -17,12 +17,12 @@ const styles = StyleSheet.create({
   },
 })
 
-function CallsheetDocument({ productionInfo }: CallsheetDocumentProps) {
+function CallsheetDocument({ callsheetDraft }: CallsheetDocumentProps) {
   return (
     <Document title="Callsheet">
       <Page size="A4" style={styles.page}>
         <Text style={styles.heading}>Callsheet</Text>
-        <Text>Production: {productionInfo.title}</Text>
+        <Text>Production: {callsheetDraft.productionInfo.title}</Text>
       </Page>
     </Document>
   )
