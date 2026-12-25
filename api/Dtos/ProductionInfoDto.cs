@@ -1,5 +1,5 @@
 namespace api.Dtos;
 
 public sealed record ProductionInfoDto(
-    string Title
+    string? Title = null
 );

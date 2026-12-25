@@ -2,7 +2,7 @@ namespace api.Models;
 
 public class Contact
 {
-    public string Role { get; set; } = string.Empty;
-    public required string Name { get; set; }
-    public required string Phone { get; set; }
+    public string? Role { get; set; }
+    public string? Name { get; set; }
+    public string? Phone { get; set; }
 }

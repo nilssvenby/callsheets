@@ -28,9 +28,9 @@ internal static class CallsheetSamples
             Scenes: emptyLists ? [] : [PlatformDto(), LobbyDto()],
             CastCalls: emptyLists ? [] :
             [
-                new("A", "SW", "Conductor", "Jo Reed", [PlatformDto(), LobbyDto()],
+                new([PlatformDto(), LobbyDto()], "A", "SW", "Conductor", "Jo Reed",
                     new(6, 10), new(6, 30), new(6, 50), new(7, 15)),
-                new("B", "W", "Passenger", "Lee Park", [PlatformDto()],
+                new([PlatformDto()], "B", "W", "Passenger", "Lee Park",
                     new(6, 20), new(6, 40), new(7, 10), new(7, 25))
             ],
             Contacts: emptyLists ? [] :
@@ -40,10 +40,10 @@ internal static class CallsheetSamples
             ]);
 
     private static SceneDto PlatformDto() =>
-        new(12, "Platform", "The train arrives", "EXT", "DAY", ["A", "B"], TimeSpan.FromMinutes(90), 3);
+        new(["A", "B"], 12, "Platform", "The train arrives", "EXT", "DAY", TimeSpan.FromMinutes(90), 3);
 
     private static SceneDto LobbyDto() =>
-        new(5, "Lobby", "The station closes", "INT", "NIGHT", ["A"], TimeSpan.FromMinutes(45), 1);
+        new(["A"], 5, "Lobby", "The station closes", "INT", "NIGHT", TimeSpan.FromMinutes(45), 1);
 
     public static Callsheet CreateModel(bool emptyLists = false) =>
         new()
