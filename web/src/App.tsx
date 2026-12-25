@@ -1,21 +1,20 @@
 import { AppShell, Flex } from "@mantine/core"
 import { useState } from "react"
-import type { CallsheetDraft } from "./types/callsheet"
+import type { CallsheetDto } from "./api/generated/types"
+import { createEmptyCallsheet } from "./types/callsheet"
 import AppToolbar from "./components/AppToolbar"
 import DocumentPreview from "./components/DocumentPreview"
 import FormPanel from "./components/FormPanel"
 
 function App() {
-  const [callsheetDraft, setCallsheetDraft] = useState<CallsheetDraft>({
-    productionInfo: { title: "test" }
-  })
+  const [callsheetDraft, setCallsheetDraft] = useState<CallsheetDto>(createEmptyCallsheet)
 
   function handleTitleChange(title: string) {
     setCallsheetDraft(previousCallsheetDraft => ({
       ...previousCallsheetDraft,
       productionInfo: {
         ...previousCallsheetDraft.productionInfo,
-        title
+        title: title === "" ? null : title
       }
     }))
   }

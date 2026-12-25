@@ -1,10 +1,10 @@
 import { Paper, Stack, Title } from "@mantine/core"
 import { PDFViewer } from "@react-pdf/renderer"
-import type { CallsheetDraft } from "../types/callsheet"
+import type { CallsheetDto } from "../api/generated/types"
 import CallsheetDocument from "./CallsheetDocument"
 
 type DocumentPreviewProps = {
-  callsheetDraft: CallsheetDraft
+  callsheetDraft: CallsheetDto
 }
 
 function DocumentPreview({ callsheetDraft }: DocumentPreviewProps) {

@@ -1,3 +1,13 @@
 import type { CallsheetDto } from "../api/generated/types"
 
-export type CallsheetDraft = Pick<CallsheetDto, "productionInfo">
+export function createEmptyCallsheet(): CallsheetDto {
+  return {
+    productionInfo: {},
+    shootingDay: {},
+    location: {},
+    weather: {},
+    scenes: [],
+    castCalls: [],
+    contacts: [],
+  }
+}

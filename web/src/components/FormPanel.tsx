@@ -1,8 +1,8 @@
 import { Paper, Stack, TextInput, Title } from "@mantine/core"
-import type { CallsheetDraft } from "../types/callsheet"
+import type { CallsheetDto } from "../api/generated/types"
 
 type FormPanelProps = {
-  callsheetDraft: CallsheetDraft
+  callsheetDraft: CallsheetDto
   onTitleChange: (title: string) => void
 }
 
@@ -13,7 +13,7 @@ function FormPanel({ callsheetDraft, onTitleChange }: FormPanelProps) {
         <Title id="forms-heading" order={2} size="h4">Forms</Title>
         <TextInput
           label="Title"
-          value={callsheetDraft.productionInfo.title}
+          value={callsheetDraft.productionInfo.title ?? ""}
           onChange={event => onTitleChange(event.currentTarget.value)}
         />
       </Stack>
