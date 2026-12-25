@@ -1,9 +1,9 @@
-import { AppShell, Flex } from '@mantine/core'
-import { useState } from 'react'
-import type { CallsheetDraft } from './types/callsheet'
-import AppToolbar from './components/AppToolbar'
-import DocumentPreview from './components/DocumentPreview'
-import FormPanel from './components/FormPanel'
+import { AppShell, Flex } from "@mantine/core"
+import { useState } from "react"
+import type { CallsheetDraft } from "./types/callsheet"
+import AppToolbar from "./components/AppToolbar"
+import DocumentPreview from "./components/DocumentPreview"
+import FormPanel from "./components/FormPanel"
 
 function App() {
   const [callsheetDraft, setCallsheetDraft] = useState<CallsheetDraft>({
@@ -17,8 +17,7 @@ function App() {
         ...previousCallsheetDraft.productionInfo,
         title
       }
-    }
-    ));
+    }))
   }
 
   return (
@@ -29,7 +28,7 @@ function App() {
 
       <AppShell.Main>
         <Flex
-          direction={{ base: 'column', sm: 'row' }}
+          direction={{ base: "column", sm: "row" }}
           gap="md"
           mih="calc(100dvh - var(--app-shell-header-height) - 2 * var(--mantine-spacing-md))"
         >

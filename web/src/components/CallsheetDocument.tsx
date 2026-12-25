@@ -1,5 +1,5 @@
-import { Document, Page, StyleSheet, Text } from '@react-pdf/renderer'
-import type { CallsheetDraft } from '../types/callsheet'
+import { Document, Page, StyleSheet, Text } from "@react-pdf/renderer"
+import type { CallsheetDraft } from "../types/callsheet"
 
 interface CallsheetDocumentProps {
   callsheetDraft: CallsheetDraft
@@ -8,7 +8,7 @@ interface CallsheetDocumentProps {
 const styles = StyleSheet.create({
   page: {
     padding: 40,
-    fontFamily: 'Helvetica',
+    fontFamily: "Helvetica",
     fontSize: 12,
   },
   heading: {
