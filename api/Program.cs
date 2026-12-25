@@ -21,6 +21,12 @@ builder.Services.AddDbContext<CallsheetContext>(options =>
 builder.Services.AddScoped<ICallsheetRepository, CallsheetRepository>();
 builder.Services.AddScoped<ICallsheetService, CallsheetService>();
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.RespectNullableAnnotations = true;
+    options.SerializerOptions.RespectRequiredConstructorParameters = true;
+});
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

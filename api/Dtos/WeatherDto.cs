@@ -1,8 +1,8 @@
 namespace api.Dtos;
 
 public sealed record WeatherDto(
-    string Conditions,
-    double Temperature,
-    double Wind,
-    double Precipitation
+    string? Conditions = null,
+    double? Temperature = null,
+    double? Wind = null,
+    double? Precipitation = null
 );
