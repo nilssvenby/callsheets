@@ -5,10 +5,13 @@ namespace api.Extensions;
 
 public static class DtoMappingExtensions
 {
+    private static string? NullIfBlank(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value;
+
     public static ProductionInfo ToModel(this ProductionInfoDto productionInfoDto) =>
         new()
         {
-            Title = productionInfoDto.Title
+            Title = NullIfBlank(productionInfoDto.Title)
         };
 
     public static ProductionInfoDto ToDto(this ProductionInfo productionInfo) =>
@@ -44,9 +47,9 @@ public static class DtoMappingExtensions
     public static Contact ToModel(this ContactDto contactDto) =>
         new()
         {
-            Role = contactDto.Role,
-            Name = contactDto.Name,
-            Phone = contactDto.Phone
+            Role = NullIfBlank(contactDto.Role),
+            Name = NullIfBlank(contactDto.Name),
+            Phone = NullIfBlank(contactDto.Phone)
         };
 
     public static ContactDto ToDto(this Contact contact) =>
@@ -59,8 +62,8 @@ public static class DtoMappingExtensions
     public static Location ToModel(this LocationDto locationDto) =>
         new()
         {
-            Name = locationDto.Name,
-            Address = locationDto.Address,
+            Name = NullIfBlank(locationDto.Name),
+            Address = NullIfBlank(locationDto.Address),
             Latitude = locationDto.Latitude,
             Longitude = locationDto.Longitude
         };
@@ -76,7 +79,7 @@ public static class DtoMappingExtensions
     public static Weather ToModel(this WeatherDto weatherDto) =>
         new()
         {
-            Conditions = weatherDto.Conditions,
+            Conditions = NullIfBlank(weatherDto.Conditions),
             Temperature = weatherDto.Temperature,
             Wind = weatherDto.Wind,
             Precipitation = weatherDto.Precipitation
@@ -94,10 +97,10 @@ public static class DtoMappingExtensions
         new()
         {
             SceneNumber = sceneDto.SceneNumber,
-            Set = sceneDto.Set,
-            Synopsis = sceneDto.Synopsis,
-            IntExt = sceneDto.IntExt,
-            DayNight = sceneDto.DayNight,
+            Set = NullIfBlank(sceneDto.Set),
+            Synopsis = NullIfBlank(sceneDto.Synopsis),
+            IntExt = NullIfBlank(sceneDto.IntExt),
+            DayNight = NullIfBlank(sceneDto.DayNight),
             CastIds = sceneDto.CastIds,
             EstimatedTime = sceneDto.EstimatedTime,
             ScriptPages = sceneDto.ScriptPages
@@ -118,10 +121,10 @@ public static class DtoMappingExtensions
     public static CastCall ToModel(this CastCallDto castCallDto) =>
         new()
         {
-            CastId = castCallDto.CastId,
-            SWF = castCallDto.SWF,
-            CharacterName = castCallDto.CharacterName,
-            ActorName = castCallDto.ActorName,
+            CastId = NullIfBlank(castCallDto.CastId),
+            SWF = NullIfBlank(castCallDto.SWF),
+            CharacterName = NullIfBlank(castCallDto.CharacterName),
+            ActorName = NullIfBlank(castCallDto.ActorName),
             Scenes = castCallDto.Scenes.Select(scene => scene.ToModel()).ToList(),
             Pickup = castCallDto.Pickup,
             HairMakeup = castCallDto.HairMakeup,

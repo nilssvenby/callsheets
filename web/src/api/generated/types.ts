@@ -5,72 +5,129 @@
  * OpenAPI spec version: 1.0.0
  */
 export interface ProductionInfoDto {
-  title: string;
+  /** @nullable */
+  title?: string | null;
 }
 
 export interface ShootingDayDto {
-  date: string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  dayNumber: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  totalDays: number | string;
-  workDayStart: string;
-  workDayEnd: string;
-  /** @pattern ^-?(\d+\.)?\d{2}:\d{2}:\d{2}(\.\d{1,7})?$ */
-  workDayDuration: string;
-  sunrise: string;
-  sunset: string;
+  /** @nullable */
+  date?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)$
+     */
+  dayNumber?: number | string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)$
+     */
+  totalDays?: number | string | null;
+  /** @nullable */
+  workDayStart?: string | null;
+  /** @nullable */
+  workDayEnd?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(\d+\.)?\d{2}:\d{2}:\d{2}(\.\d{1,7})?$
+     */
+  workDayDuration?: string | null;
+  /** @nullable */
+  sunrise?: string | null;
+  /** @nullable */
+  sunset?: string | null;
 }
 
 export interface LocationDto {
-  name: string;
-  address: string;
-  /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
-  latitude: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
-  longitude: number | string;
+  /** @nullable */
+  name?: string | null;
+  /** @nullable */
+  address?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$
+     */
+  latitude?: number | string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$
+     */
+  longitude?: number | string | null;
 }
 
 export interface WeatherDto {
-  conditions: string;
-  /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
-  temperature: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
-  wind: number | string;
-  /** @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$ */
-  precipitation: number | string;
+  /** @nullable */
+  conditions?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$
+     */
+  temperature?: number | string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$
+     */
+  wind?: number | string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$
+     */
+  precipitation?: number | string | null;
 }
 
 export interface SceneDto {
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  sceneNumber: number | string;
-  set: string;
-  synopsis: string;
-  intExt: string;
-  dayNight: string;
   castIds: string[];
-  /** @pattern ^-?(\d+\.)?\d{2}:\d{2}:\d{2}(\.\d{1,7})?$ */
-  estimatedTime: string;
-  /** @pattern ^-?(?:0|[1-9]\d*)$ */
-  scriptPages: number | string;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)$
+     */
+  sceneNumber?: number | string | null;
+  /** @nullable */
+  set?: string | null;
+  /** @nullable */
+  synopsis?: string | null;
+  /** @nullable */
+  intExt?: string | null;
+  /** @nullable */
+  dayNight?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(\d+\.)?\d{2}:\d{2}:\d{2}(\.\d{1,7})?$
+     */
+  estimatedTime?: string | null;
+  /**
+     * @nullable
+     * @pattern ^-?(?:0|[1-9]\d*)$
+     */
+  scriptPages?: number | string | null;
 }
 
 export interface CastCallDto {
-  castId: string;
-  swf: string;
-  characterName: string;
-  actorName: string;
   scenes: SceneDto[];
-  pickup: string;
-  hairMakeup: string;
-  wardrobe: string;
-  onSet: string;
+  /** @nullable */
+  castId?: string | null;
+  /** @nullable */
+  swf?: string | null;
+  /** @nullable */
+  characterName?: string | null;
+  /** @nullable */
+  actorName?: string | null;
+  /** @nullable */
+  pickup?: string | null;
+  /** @nullable */
+  hairMakeup?: string | null;
+  /** @nullable */
+  wardrobe?: string | null;
+  /** @nullable */
+  onSet?: string | null;
 }
 
 export interface ContactDto {
-  role: string;
-  name: string;
-  phone: string;
+  /** @nullable */
+  role?: string | null;
+  /** @nullable */
+  name?: string | null;
+  /** @nullable */
+  phone?: string | null;
 }
 
 export interface CallsheetDto {

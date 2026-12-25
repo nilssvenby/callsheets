@@ -1,12 +1,12 @@
 namespace api.Dtos;
 
 public sealed record ShootingDayDto(
-    DateOnly Date,
-    int DayNumber,
-    int TotalDays,
-    TimeOnly WorkDayStart,
-    TimeOnly WorkDayEnd,
-    TimeSpan WorkDayDuration,
-    TimeOnly Sunrise,
-    TimeOnly Sunset
+    DateOnly? Date = null,
+    int? DayNumber = null,
+    int? TotalDays = null,
+    TimeOnly? WorkDayStart = null,
+    TimeOnly? WorkDayEnd = null,
+    TimeSpan? WorkDayDuration = null,
+    TimeOnly? Sunrise = null,
+    TimeOnly? Sunset = null
 );

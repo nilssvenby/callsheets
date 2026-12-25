@@ -1,12 +1,12 @@
 namespace api.Dtos;
 
 public sealed record SceneDto(
-    int SceneNumber,
-    string Set,
-    string Synopsis,
-    string IntExt,
-    string DayNight,
     List<string> CastIds,
-    TimeSpan EstimatedTime,
-    int ScriptPages
+    int? SceneNumber = null,
+    string? Set = null,
+    string? Synopsis = null,
+    string? IntExt = null,
+    string? DayNight = null,
+    TimeSpan? EstimatedTime = null,
+    int? ScriptPages = null
 );

@@ -1,7 +1,7 @@
 namespace api.Dtos;
 
 public sealed record ContactDto(
-    string Role,
-    string Name,
-    string Phone
+    string? Role = null,
+    string? Name = null,
+    string? Phone = null
 );

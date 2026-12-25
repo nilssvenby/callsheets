@@ -58,8 +58,7 @@ npm run lint       # Run ESLint
 npm run preview    # Serve the production build locally
 ```
 
-- Follow existing TypeScript/TSX formatting: two-space indentation, single
-  quotes, and no semicolons.
+- Use two-space indentation, double quotes, and no semicolons in TypeScript and TSX.
 - Keep changes focused on the requested feature; avoid unrelated tooling or
   architecture changes.
 - Run `npm run build` and `npm run lint` after code or configuration changes.
