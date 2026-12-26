@@ -11,3 +11,8 @@ export function createEmptyCallsheet(): CallsheetDto {
     contacts: [],
   }
 }
+
+export type DocumentChangeHandler = <K extends keyof CallsheetDto>(
+  section: K,
+  value: CallsheetDto[K]
+) => void

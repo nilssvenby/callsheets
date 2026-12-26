@@ -1,7 +1,7 @@
 import { AppShell, Flex } from "@mantine/core"
 import { useState } from "react"
 import type { CallsheetDto } from "./api/generated/types"
-import { createEmptyCallsheet } from "./types/callsheet"
+import { createEmptyCallsheet, type DocumentChangeHandler } from "./types/callsheet"
 import AppToolbar from "./components/AppToolbar"
 import DocumentPreview from "./components/DocumentPreview"
 import FormPanel from "./components/FormPanel"
@@ -9,13 +9,10 @@ import FormPanel from "./components/FormPanel"
 function App() {
   const [callsheetDraft, setCallsheetDraft] = useState<CallsheetDto>(createEmptyCallsheet)
 
-  function handleTitleChange(title: string) {
+  const handleDocumentChange: DocumentChangeHandler = (section, value) => {
     setCallsheetDraft(previousCallsheetDraft => ({
       ...previousCallsheetDraft,
-      productionInfo: {
-        ...previousCallsheetDraft.productionInfo,
-        title: title === "" ? null : title
-      }
+      [section]: value
     }))
   }
 
@@ -31,7 +28,10 @@ function App() {
           gap="md"
           mih="calc(100dvh - var(--app-shell-header-height) - 2 * var(--mantine-spacing-md))"
         >
-          <FormPanel callsheetDraft={callsheetDraft} onTitleChange={handleTitleChange} />
+          <FormPanel
+            callsheetDraft={callsheetDraft}
+            onDocumentChange={handleDocumentChange}
+          />
           <DocumentPreview callsheetDraft={callsheetDraft} />
         </Flex>
       </AppShell.Main>
