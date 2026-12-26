@@ -1,21 +1,29 @@
-import { Button, Group, TextInput, Title } from "@mantine/core"
+import { Button, Group, Title, useMantineTheme } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
+import { useState } from "react"
+import CallsheetActions from "./CallsheetActions"
+import MobileActions from "./MobileActions"
 
 function AppToolbar() {
-  return (
-    <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-      <Title order={1} size="h3" flex="0 0 auto">Callsheets</Title>
+  const theme = useMantineTheme()
+  const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.md})`, undefined, {
+    getInitialValueInEffect: false,
+  })
+  const [callsheetId, setCallsheetId] = useState("")
 
-      <Group gap="xs" wrap="nowrap" miw={0} style={{ overflowX: "auto" }}>
-        <TextInput
-          aria-label="Callsheet id"
-          placeholder="Enter callsheet id..."
-          w={220}
-          flex="0 0 auto"
-        />
-        <Button variant="default">Load</Button>
-        <Button variant="default">Clone</Button>
-        <Button variant="default">Save</Button>
-        <Button>Export</Button>
+  return (
+    <Group h="100%" px={{ base: "xs", md: "md" }} gap="xs" justify="space-between" wrap="nowrap">
+      <Title order={1} size={isDesktop ? "h3" : "h4"}>Callsheets</Title>
+
+      <Group gap="xs" wrap="nowrap">
+        {isDesktop && (
+          <CallsheetActions callsheetId={callsheetId} onCallsheetIdChange={setCallsheetId} />
+        )}
+        <Button variant="default" px={isDesktop ? undefined : "xs"}>Save</Button>
+        <Button px={isDesktop ? undefined : "xs"}>Export</Button>
+        {!isDesktop && (
+          <MobileActions callsheetId={callsheetId} onCallsheetIdChange={setCallsheetId} />
+        )}
       </Group>
     </Group>
   )
