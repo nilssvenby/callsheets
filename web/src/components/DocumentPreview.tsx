@@ -2,6 +2,7 @@ import { Paper, Stack, Title } from "@mantine/core"
 import { PDFViewer } from "@react-pdf/renderer"
 import type { CallsheetDto } from "../api/generated/types"
 import CallsheetDocument from "./CallsheetDocument"
+import { memo } from "react"
 
 type DocumentPreviewProps = {
   callsheetDraft: CallsheetDto
@@ -20,4 +21,4 @@ function DocumentPreview({ callsheetDraft }: DocumentPreviewProps) {
   )
 }
 
-export default DocumentPreview
+export default memo(DocumentPreview)

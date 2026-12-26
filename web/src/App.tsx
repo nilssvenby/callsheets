@@ -5,9 +5,11 @@ import { createEmptyCallsheet, type DocumentChangeHandler } from "./types/callsh
 import AppToolbar from "./components/AppToolbar"
 import DocumentPreview from "./components/DocumentPreview"
 import FormPanel from "./components/FormPanel"
+import { useDebouncedValue } from "@mantine/hooks"
 
 function App() {
   const [callsheetDraft, setCallsheetDraft] = useState<CallsheetDto>(createEmptyCallsheet)
+  const [debouncedCallsheet] = useDebouncedValue(callsheetDraft, 500)
 
   const handleDocumentChange: DocumentChangeHandler = (section, value) => {
     setCallsheetDraft(previousCallsheetDraft => ({
@@ -22,17 +24,17 @@ function App() {
         <AppToolbar />
       </AppShell.Header>
 
-      <AppShell.Main>
+      <AppShell.Main h="100dvh">
         <Flex
           direction={{ base: "column", sm: "row" }}
           gap="md"
-          mih="calc(100dvh - var(--app-shell-header-height) - 2 * var(--mantine-spacing-md))"
+          h="100%"
         >
           <FormPanel
             callsheetDraft={callsheetDraft}
             onDocumentChange={handleDocumentChange}
           />
-          <DocumentPreview callsheetDraft={callsheetDraft} />
+          <DocumentPreview callsheetDraft={debouncedCallsheet} />
         </Flex>
       </AppShell.Main>
     </AppShell>
