@@ -33,3 +33,6 @@ jobs:
 
       - name: Run HTTP integration tests
         run: dotnet test tests/Api.HttpTests --configuration Release
+
+      - name: Run PostgreSQL repository tests
+        run: dotnet test tests/Api.RepositoryTests --configuration Release
