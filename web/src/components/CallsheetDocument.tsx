@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
 })
 
 function CallsheetDocument({ callsheetDraft }: CallsheetDocumentProps) {
-  const { productionInfo, shootingDay } = callsheetDraft
+  const { productionInfo, shootingDay, location, weather } = callsheetDraft
   const duration = calculateWorkDayDuration(shootingDay.workDayStart, shootingDay.workDayEnd)
 
   return (
@@ -44,6 +44,20 @@ function CallsheetDocument({ callsheetDraft }: CallsheetDocumentProps) {
           <Text>Duration: {duration !== null ? formatDuration(duration) : "—"}</Text>
           <Text>Sunrise: {shootingDay.sunrise ?? "—"}</Text>
           <Text>Sunset: {shootingDay.sunset ?? "—"}</Text>
+        </View>
+        <View style={styles.section} wrap={false}>
+          <Text style={styles.sectionHeading}>Location</Text>
+          <Text>Name: {location.name ?? "—"}</Text>
+          <Text>Address: {location.address ?? "—"}</Text>
+          <Text>Latitude: {location.latitude ?? "—"}</Text>
+          <Text>Longitude: {location.longitude ?? "—"}</Text>
+        </View>
+        <View style={styles.section} wrap={false}>
+          <Text style={styles.sectionHeading}>Weather</Text>
+          <Text>Conditions: {weather.conditions ?? "—"}</Text>
+          <Text>Temperature (°C): {weather.temperature ?? "—"}</Text>
+          <Text>Wind (m/s): {weather.wind ?? "—"}</Text>
+          <Text>Precipitation (mm): {weather.precipitation ?? "—"}</Text>
         </View>
       </Page>
     </Document>

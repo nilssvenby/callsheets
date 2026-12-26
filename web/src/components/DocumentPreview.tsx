@@ -10,10 +10,10 @@ type DocumentPreviewProps = {
 
 function DocumentPreview({ callsheetDraft }: DocumentPreviewProps) {
   return (
-    <Paper component="section" aria-labelledby="preview-heading" withBorder p="md" flex={1} miw={0}>
-      <Stack gap="xs">
+    <Paper component="section" aria-labelledby="preview-heading" withBorder p="md" flex={1} miw={0} mih={0}>
+      <Stack h="100%" gap="xs">
         <Title id="preview-heading" order={2} size="h4">Document preview</Title>
-        <PDFViewer aria-label="Callsheet PDF preview" width="100%" height={700}>
+        <PDFViewer aria-label="Callsheet PDF preview" width="100%" style={{ flex: 1, minHeight: 0 }}>
           <CallsheetDocument callsheetDraft={callsheetDraft} />
         </PDFViewer>
       </Stack>
