@@ -1,8 +1,12 @@
 import { Burger, Drawer } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import CallsheetLoader, { type CallsheetLoaderProps } from "./CallsheetLoader"
+import type { ReactNode } from "react"
 
-function MobileToolbarDrawer(props: CallsheetLoaderProps) {
+type MobileToolbarDrawerProps = {
+  children: ReactNode
+}
+
+function MobileToolbarDrawer({ children }: MobileToolbarDrawerProps) {
   const [opened, { open, close }] = useDisclosure(false)
 
   return (
@@ -22,7 +26,7 @@ function MobileToolbarDrawer(props: CallsheetLoaderProps) {
         onClose={close}
         closeButtonProps={{ "aria-label": "Close callsheet actions" }}
       >
-        <CallsheetLoader {...props} mobile />
+        {children}
       </Drawer>
     </>
   )

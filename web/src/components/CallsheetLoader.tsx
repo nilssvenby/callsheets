@@ -1,6 +1,6 @@
 import { Button, Flex, TextInput } from "@mantine/core"
 
-export type CallsheetLoaderProps = {
+type CallsheetLoaderProps = {
   callsheetId: string
   onCallsheetIdChange: (value: string) => void
   mobile?: boolean
