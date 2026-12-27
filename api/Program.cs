@@ -40,3 +40,6 @@ if (app.Environment.IsDevelopment())
 app.MapCallsheetEndpoints();
 
 app.Run();
+
+// Expose the entry point to WebApplicationFactory in the HTTP tests.
+public partial class Program { }
