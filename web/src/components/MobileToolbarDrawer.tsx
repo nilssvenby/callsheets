@@ -1,8 +1,8 @@
 import { Burger, Drawer } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import CallsheetActions, { type CallsheetActionsProps } from "./CallsheetActions"
+import CallsheetLoader, { type CallsheetLoaderProps } from "./CallsheetLoader"
 
-function MobileActions(props: CallsheetActionsProps) {
+function MobileToolbarDrawer(props: CallsheetLoaderProps) {
   const [opened, { open, close }] = useDisclosure(false)
 
   return (
@@ -22,10 +22,10 @@ function MobileActions(props: CallsheetActionsProps) {
         onClose={close}
         closeButtonProps={{ "aria-label": "Close callsheet actions" }}
       >
-        <CallsheetActions {...props} mobile />
+        <CallsheetLoader {...props} mobile />
       </Drawer>
     </>
   )
 }
 
-export default MobileActions
+export default MobileToolbarDrawer

@@ -1,12 +1,12 @@
 import { Button, Flex, TextInput } from "@mantine/core"
 
-export type CallsheetActionsProps = {
+export type CallsheetLoaderProps = {
   callsheetId: string
   onCallsheetIdChange: (value: string) => void
   mobile?: boolean
 }
 
-function CallsheetActions({ callsheetId, onCallsheetIdChange, mobile = false }: CallsheetActionsProps) {
+function CallsheetLoader({ callsheetId, onCallsheetIdChange, mobile = false }: CallsheetLoaderProps) {
   return (
     <Flex direction={mobile ? "column" : "row"} gap="xs">
       <TextInput
@@ -24,4 +24,4 @@ function CallsheetActions({ callsheetId, onCallsheetIdChange, mobile = false }: 
   )
 }
 
-export default CallsheetActions
+export default CallsheetLoader
